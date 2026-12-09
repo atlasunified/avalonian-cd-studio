@@ -1,0 +1,56 @@
+/* v2.6: compact visible controls, sibling CD mixes, accessible artist suggestions. */
+const $26=id=>document.getElementById(id);
+const player26=$26('integratedPlayer'),opts26=$26('playerOptions23');
+if(player26&&opts26){
+ const transport=player26.querySelector('.transport23');
+ transport.querySelectorAll('button').forEach(b=>{if(b.textContent==='⋯')b.remove()});
+ for(const id of ['shuffleBtn','repeatBtn'])transport.append($26(id));
+ const volume=opts26.querySelector('.volume23'),row=opts26.querySelector('.row');
+ if(volume)player26.append(volume);if(row){row.classList.add('player-actions26');player26.append(row)}
+ const queue=$26('queuePanel');if(queue)player26.append(queue);opts26.remove();
+}
+function refreshFolders26(){if(!S)return;const el=$26('folderPicker26');if(!el)return;
+ let rows=[['','All sources'],['@mixes','CD Mixes']];if(typeof mixGroups29==='function')for(const g of mixGroups29(S.albums)){rows.push([seriesKey29(g.key),'CD Mixes / '+g.label]);for(const m of g.mixes)rows.push(['@mix:'+m.id,g.label+' / MX '+m.number+' · '+m.subtitle])}const visited=new Set(rows.map(x=>x[0]));
+ function add(key,label){if(!visited.has(key)){rows.push([key,label]);visited.add(key)}}
+ for(const r of roots())add(normalized(r),r.split(/[\\/]/).filter(Boolean).pop()||r);
+ for(const t of visibleSourceTracks25()){const root=sourceOf(t);if(!root)continue;let path=normalized(root),parts=relFolder(t).split('/').filter(p=>p&&p!=='(root)');for(const part of parts){path+='/'+part.toLowerCase();add(path,(root.split(/[\\/]/).pop()||root)+' / '+path.slice(normalized(root).length+1))}}
+ if(selectedFolder&&!visited.has(selectedFolder))add(selectedFolder,selectedFolder.startsWith('@mix:')?'Selected mix':selectedFolder);
+ const html=rows.map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('');if(el._html!==html){el.innerHTML=html;el._html=html}el.value=selectedFolder||'';
+}
+function selectFolder26(value){if(value==='@mixes'||value.startsWith('@mix:'))openMixFolder25(value==='@mixes'?'':value.slice(5));else chooseTreeNode(encodeURIComponent(value))}
+function rescanFolder26(){const r=roots().find(x=>selectedFolder===normalized(x)||selectedFolder.startsWith(normalized(x)+'/'));if(r)rescanSource(roots().indexOf(r));else notify20('Select a local source to rescan, or add a folder.')}
+const catalog26=window.renderCatalog;window.renderCatalog=function(){if(dragging||window.artistDrag26)return;catalog26.apply(this,arguments);refreshFolders26()};
+const capacity26=window.cd24render;window.cd24render=function(){capacity26.apply(this,arguments);if(!S||!album())return;const limit=cd24limit(),est=cd24estimate(album()),exact=CD24.plan?.mix===album().id&&CD24.plan.ids===JSON.stringify(album().tracks),used=exact?CD24.plan.data.required_sectors:est.required;const remaining=limit===null?null:limit-used;const el=$26('remaining26');if(el){el.textContent=remaining===null||(!exact&&est.unknown)?'—':(remaining<0?'−':'')+cd24time(Math.abs(remaining),remaining<0);el.classList.toggle('over26',remaining!==null&&remaining<0);el.title='Includes TAO gaps and sector allowance'+(exact?' · measured PCM':' · estimate')}};
+async function printMix26(){if(!S||!album())return;try{const a=album();await api('albums/save',{id:a.id,title:$26('aTitle').value,number:$26('aNum').value,subtitle:$26('aSubtitle').value});const r=await fetch('/api/mix-insert/'+encodeURIComponent(a.id));if(!r.ok){const d=await r.json();throw Error(d.error||'PDF unavailable')}const url=URL.createObjectURL(await r.blob()),link=document.createElement('a');link.href=url;link.download='AVALONian_MX_'+String(a.number).replace(/[^a-z0-9_-]/gi,'')+'_CD_insert.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(url),10000);notify20('CD case PDF created · print at 100%')}catch(e){alert('PDF: '+e.message)}}
+// A catalog drop is a copy, sequence reordering a move. Read the transfer
+// payload rather than relying exclusively on transient JS state.
+const dragId26=e=>e.dataTransfer?.getData('application/x-avalonian-track')||dragging?.id||'';
+const artistType26='application/x-avalonian-artist-track';
+function validDrag26(e){return !!dragging||Array.from(e.dataTransfer?.types||[]).some(t=>t==='application/x-avalonian-track'||t===artistType26)}
+window.dragOverDrop=function(e){if(!validDrag26(e))return;e.preventDefault();e.dataTransfer.dropEffect=dragging?.source==='burn'?'move':'copy';if(e.currentTarget.id==='burnDrop')e.currentTarget.classList.add('over')};
+window.dragOverRow=function(e,id){if(!validDrag26(e))return;e.preventDefault();e.stopPropagation();e.dataTransfer.dropEffect=dragging?.source==='burn'?'move':'copy';const r=e.currentTarget.getBoundingClientRect();e.currentTarget.classList.toggle('dropabove',e.clientY<r.top+r.height/2);e.currentTarget.classList.toggle('dropbelow',e.clientY>=r.top+r.height/2)};
+window.reposition=async function(id,targetId,after){const a=album();if(id===targetId)return;let ids=a.tracks.filter(x=>x!==id),idx=targetId?ids.indexOf(targetId):-1;if(idx<0)ids.push(id);else ids.splice(idx+(after?1:0),0,id);if(!a.tracks.includes(id)){let r=await api('albums/track',{album:a.id,track:id,action:'add'});if(r.requires_confirmation){if(!confirm('Possible duplicate: '+r.possible_duplicate+'. Add this version?'))return;await api('albums/track',{album:a.id,track:id,action:'add',allow_duplicate:true})}}await api('albums/reorder',{album:a.id,tracks:ids});CD24.plan=null;await refresh()};
+async function finishDrop26(e,targetId=null){if(!validDrag26(e))return;e.preventDefault();e.stopPropagation();const id=dragId26(e),raw=e.dataTransfer?.getData(artistType26),r=e.currentTarget.getBoundingClientRect(),after=e.clientY>=r.top+r.height/2;endDrag(e);try{if(raw!==undefined&&raw!==null&&raw!==''){const a=album(),old=new Set(a.tracks);await addArtistSong(Number(raw));const added=album().tracks.find(x=>!old.has(x));if(added&&targetId)await reposition(added,targetId,after)}else if(id)await reposition(id,targetId,after)}catch(err){alert(err.message)}}
+window.dropAtEnd=e=>finishDrop26(e);window.dropOnRow=(e,id)=>finishDrop26(e,id);
+document.addEventListener('dragend',()=>{endDrag();if(window.pendingRefresh26){window.pendingRefresh26=false;refresh()}});
+// Fullscreen discovery has no visible burn pane; keep the established Add to CD
+// actions, while dragging imported artist tracks in the studio works directly.
+const oldD20drag26=window.D20drag;window.D20drag=function(e,i){window.artistDrag26=true;oldD20drag26(e,i)};
+// Artist suggestions use the existing MusicBrainz search service. The chosen MBID
+// is passed into discography lookup, so identically named artists stay distinct.
+const artistInput26=$26('artistQuery');let suggestTimer26, suggestSeq26=0, suggestRows26=[],suggestIndex26=-1;
+if(artistInput26){const wrap=document.createElement('div');wrap.className='artist-suggest26';artistInput26.parentNode.insertBefore(wrap,artistInput26);wrap.append(artistInput26);const list=document.createElement('div');list.id='artistSuggestions26';list.setAttribute('role','listbox');list.hidden=true;wrap.append(list);artistInput26.setAttribute('autocomplete','off');artistInput26.setAttribute('role','combobox');artistInput26.setAttribute('aria-controls',list.id);artistInput26.setAttribute('aria-expanded','false');
+ function close(){list.hidden=true;artistInput26.setAttribute('aria-expanded','false')}
+ function draw(){list.hidden=false;artistInput26.setAttribute('aria-expanded','true');list.innerHTML=suggestRows26.length?suggestRows26.map((a,i)=>`<button type="button" role="option" aria-selected="${i===suggestIndex26}" data-i="${i}"><strong>${esc(a.name)}</strong><small>${esc([a.disambiguation,a.type,a.country].filter(Boolean).join(' · '))}</small></button>`).join(''):'<div class="hint">No matching artists. Try a different spelling.</div>'}
+ function pick(i){const a=suggestRows26[i];if(!a)return;window.artistChoice26=a;artistInput26.value=a.name;++suggestSeq26;close();discoverArtist()}
+ list.addEventListener('mousedown',e=>e.preventDefault());list.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pick(Number(b.dataset.i))});
+ artistInput26.addEventListener('input',()=>{window.artistChoice26=null;clearTimeout(suggestTimer26);const q=artistInput26.value.trim(),seq=++suggestSeq26;if(q.length<2){close();return}suggestTimer26=setTimeout(async()=>{list.hidden=false;list.innerHTML='<div class="hint">Looking up artists…</div>';try{const data=await api('discovery/search',{category:'artist',query:q});if(seq!==suggestSeq26||artistInput26.value.trim()!==q)return;suggestRows26=(data.artists||[]).slice(0,10);suggestIndex26=-1;draw()}catch(e){if(seq===suggestSeq26){list.innerHTML='<div class="hint">Suggestions unavailable. You can still search directly.</div>'}}},650)});
+ artistInput26.addEventListener('keydown',e=>{if(e.key==='Escape'){close();return}if(!list.hidden&&['ArrowDown','ArrowUp','Enter'].includes(e.key)){if(e.key==='Enter'&&suggestIndex26<0)return;e.preventDefault();e.stopImmediatePropagation();if(e.key==='Enter')pick(suggestIndex26);else{suggestIndex26=Math.max(0,Math.min(suggestRows26.length-1,suggestIndex26+(e.key==='ArrowDown'?1:-1)));draw();list.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'})}}},true);
+ document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target))close()});
+}
+// Discovery is YouTube-only; MusicBrainz is used as a metadata index, not a media provider.
+const priorSearch26=window.D20search;window.D20search=function(){const kind=$26('d20SearchType')?.value,q=$26('d20query')?.value.trim();if(!q||q.length<2)return notify20('Enter at least two characters.');if(kind==='artist')return priorSearch26();D20.query=q;D20nav('ytmusic');$26('ytMusicQuery').value=q;$26('ytMusicKind').value=kind==='album'?'albums':kind==='song'?'songs':'playlists';d23ytSearch()};
+const themeList26={dark:['#1b2026', '#232a31', '#303942', '#4c5864', '#e7e9e8', '#b5bfc7', '#e2c49b', '#39454f'],light:['#e8e8e3', '#f6f5f0', '#e5e7e1', '#a6b0ac', '#263332', '#485957', '#70532f', '#d9e0da'],barney:['#231f29', '#302b38', '#403947', '#605666', '#ece8ec', '#c4bac9', '#c1cfa5', '#494251'],prince:['#28212c', '#352d3a', '#453a48', '#66596a', '#f0e8ed', '#c9bcc7', '#deb4cb', '#504451']};
+function setTheme26(name){const t=themeList26[name]||themeList26.dark;document.documentElement.dataset.theme=name in themeList26?name:'dark';['--bg','--surface','--soft','--edge','--fg','--sub','--gold','--hover26'].forEach((v,i)=>document.documentElement.style.setProperty(v,t[i]));localStorage.setItem('av-theme26',document.documentElement.dataset.theme)}
+setTheme26(localStorage.getItem('av-theme26')||'dark');
+const settings26=window.openSettings20;window.openSettings20=function(){settings26();const e=$26('settings20').querySelector('.settings-inner'),row=document.createElement('div');row.className='row theme-picker26';row.innerHTML='<label for="theme26">Interface theme</label><select id="theme26" onchange="setTheme26(this.value)"><option value="dark">Dark · original</option><option value="light">Light</option><option value="barney">Barney · purple</option><option value="prince">Prince · cosmic pink</option></select>';e.querySelectorAll('h3')[1]?.after(row);$26('theme26').value=document.documentElement.dataset.theme};

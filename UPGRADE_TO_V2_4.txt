@@ -1,0 +1,8 @@
+AVALONian CD Studio v2.4
+1. Close v2.3 completely, including its START.bat window.
+2. Extract the ZIP to a new folder. Back up the old Data folder outside the application.
+3. Copy the old Data folder into the new AVALONian_CD_Studio folder.
+4. Double-click START.bat.
+5. Save Mix in column 2 commits mix information. Use its selector to reopen saved mixes.
+6. Insert a blank CD-R and detect/select the optical drive if necessary. CHECK & BURN CD prepares the audio and reports exact PCM sector demand and conservative TAO overhead before asking to record. A blocked preflight does not write tracks. No song is automatically removed. Use 74 or 80-minute mode for planning without media.
+The actual disc remains authoritative. Windows drive/burn behavior must be tested on your hardware.

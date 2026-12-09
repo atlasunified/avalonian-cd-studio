@@ -1,0 +1,8 @@
+AVALONian v2.11
+1. Close v2.10. Extract into a new folder. Back up and copy the entire existing Data directory.
+2. Launch START.bat. Janette's supplied photograph appears and the original startup WAV is played through Windows audio.
+3. Incoming Audio contains managed downloads awaiting completed duration review, normalization, and any pending master commits. Complete Scan Mix Audio, review/trim if needed, Normalize Sound, then explicitly confirm Commit edits to masters if required. Permanent commits replace the managed original and affect all mixes sharing it. Back up valuable recordings first. External files stay protected.
+4. Published audio remains playable under Online Music Library by artist and shows its MX memberships. No additional master copies are made. CD Mixes remain separate.
+5. Existing mixes or moved files may require fresh analysis. No audio is automatically erased.
+6. Sources opens the source-management popup. Browse with the tree, adjust artwork using the slider, and use the condensed controls at the top of column 2.
+7. The optical recording logic is unchanged. 81 backend tests and one targeted offline Chromium workflow passed; live YouTube, Windows sound and optical recording not retested.

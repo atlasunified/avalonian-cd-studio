@@ -1,0 +1,15 @@
+/* One persistent header across both workspaces. */
+.studio22-header{position:sticky;top:0;z-index:1000;background:var(--surface);border-bottom:1px solid var(--edge)}
+#workspaceToggle29{min-width:130px;white-space:nowrap}
+.discovery20{inset:var(--header29-height,90px) 0 0!important;z-index:990}
+.disc-head{min-height:45px;padding:7px 20px;gap:8px}
+.disc-head input{max-width:560px;min-width:160px}
+html[data-theme] .discovery20 .disc-head{background:var(--surface)!important}
+html[data-theme=highcontrast] body,html[data-theme=darkterminal] body{background:var(--bg)!important}
+html[data-theme=highcontrast] :focus-visible{outline:3px solid #ffff00;outline-offset:2px}
+html[data-theme=highcontrast] .tree-select.selected,html[data-theme=highcontrast] .disc-side button.current{background:#ffff00!important;color:#000!important}
+html[data-theme=highcontrast] .muted,html[data-theme=highcontrast] .hint,html[data-theme=highcontrast] small{color:#efefef!important}
+html[data-theme=highcontrast] .panel,html[data-theme=highcontrast] button,html[data-theme=highcontrast] input,html[data-theme=highcontrast] select{border-color:#fff!important}
+html[data-theme=darkterminal]{--ok:#7dffaa;--bad:#ff7878}html[data-theme=darkterminal] .brand22,html[data-theme=darkterminal] .smallcaps{font-family:Consolas,'Courier New',monospace}
+.norm-head29,.norm-row29{display:grid;grid-template-columns:minmax(170px,2fr) repeat(3,minmax(80px,1fr));gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--edge)}.norm-head29{color:var(--gold);font-size:11px;font-weight:700}.norm-row29 small{display:block;color:var(--sub)}.norm-row29 span{font-variant-numeric:tabular-nums}.normalized29{color:var(--gold)}
+@media(max-width:700px){.norm-head29,.norm-row29{grid-template-columns:minmax(100px,1.5fr) repeat(3,minmax(50px,1fr));gap:4px;font-size:10px}.disc-head input{min-width:0;max-width:none;order:0}}

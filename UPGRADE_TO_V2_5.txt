@@ -1,0 +1,23 @@
+AVALONian CD Studio 2.5
+Upgrade from 2.4 (or 2.x)
+
+1. Close the old app and its server window.
+2. Extract the ZIP into a new folder, retaining your old installation as a backup.
+3. Copy your existing Data directory into the new AVALONian_CD_Studio folder.
+4. Double-click START.bat.
+
+All mixes are now accessible under Track Catalog > Online Music Library > Saved CD mixes.
+This is a virtual library folder backed by saved track IDs, not a second physical audio directory.
+Managed online tracks assigned to any mix no longer appear in the ordinary local/online catalog
+list. Removing a track from its last mix returns it to ordinary browsing. Verified artist-album
+metadata still exposes the original album's track references. Local source media stays untouched.
+A track can be shared by multiple mixes without being copied. Existing physical duplicates and
+old exports are not automatically deleted. A backup of the database is retained before migration.
+Use Shuffle in the builder or Mix Information to randomize actual CD track order and save it.
+YouTube music tags and user-verified links take priority; trailing video presentation labels are
+removed from eligible titles, preserving meaningful recording variants and manual edits.
+No external music matching is performed automatically. Use Library Audit to review candidates.
+The WAV burn-folder export is retired. Native burn still stages temporary CD-standard WAV files
+and validates the physical disc capacity before recording. Prior exports remain on disk.
+55 automated tests and two mocked-browser tests passed. Windows hardware and live online feeds
+were not retested for this release.

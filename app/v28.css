@@ -1,0 +1,10 @@
+#notice20,#runtimeNote,#discInfo{display:none!important}
+#mixRemaining{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.burn-setup .row>button.grow{flex:1;min-width:0;padding:7px 5px;white-space:normal}
+.discovery-feed28{flex:1;min-width:150px;max-width:380px;height:50px;overflow:auto;padding:4px 8px;border:1px solid var(--edge);border-radius:6px;background:var(--surface);font-size:10px;line-height:1.25}
+.discovery-feed28>strong{color:var(--gold);font-size:10px}
+.scan-head28{display:grid;grid-template-columns:minmax(170px,2fr) 1fr 1fr auto;gap:12px;padding:8px 12px;border-bottom:1px solid var(--edge);font-size:11px;color:var(--sub);font-weight:700}
+.scan-empty28{padding:18px;color:var(--sub)}.scan-match28{grid-column:1/-1;display:flex;align-items:end;gap:8px;padding:7px;background:var(--soft);border-radius:6px}.scan-match28 label{flex:1;min-width:0;color:var(--sub);font-size:11px}.scan-match28 select{margin-top:3px;font-size:12px}.scan-match28 button{white-space:normal}.audit27.unknown b{color:var(--sub)}
+html[data-theme] .pill{background:var(--soft);border-color:var(--edge);color:var(--fg)}html[data-theme] .treehead,html[data-theme] .art-stage,html[data-theme] .album-cover,html[data-theme] .disc-work,html[data-theme] .dropzone{background:var(--surface);color:var(--fg);border-color:var(--edge)}
+html[data-theme=midnight] body{background:radial-gradient(ellipse at 70% 0%,#173a58,transparent 50%),var(--bg)}html[data-theme=terracotta] body{background:radial-gradient(ellipse at 70% 0%,#573a28,transparent 50%),var(--bg)}html[data-theme=ocean] body{background:radial-gradient(ellipse at 70% 0%,#1b504c,transparent 50%),var(--bg)}html[data-theme=terminal] body{background:radial-gradient(ellipse at 70% 0%,#354327,transparent 50%),var(--bg)}
+@media(max-width:700px){.scan-head28{display:none}.scan-match28{flex-wrap:wrap}.discovery-feed28{max-width:none}}

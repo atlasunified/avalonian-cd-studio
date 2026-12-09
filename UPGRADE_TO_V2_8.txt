@@ -1,0 +1,10 @@
+AVALONian CD Studio v2.8 — upgrade
+
+1. Close v2.7.
+2. Extract into a NEW folder.
+3. Back up the old Data directory and copy it into the new AVALONian_CD_Studio directory.
+4. Double-click START.bat.
+
+A library.backup_before_v28.json backup is made before migration. Master audio, existing mixes, original file paths and saved edits are preserved. Theme preferences now follow Data.
+
+Burning requires already imported audio. The default Track-at-Once burner and experimental DAO path are unchanged. The physical burner and live network services were not retested on Windows.

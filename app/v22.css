@@ -1,0 +1,32 @@
+/* AVALONian v2.2: all header controls visible, embedded Music Discovery */
+.studio22-header{display:grid;grid-template-columns:minmax(170px,1fr) minmax(390px,2fr) minmax(260px,1.55fr) auto;align-items:stretch;gap:14px;padding:12px 20px;max-width:none}
+.studio22-header .brand22{align-self:center;min-width:0}
+.studio22-header h1{font-size:clamp(14px,1.25vw,21px);letter-spacing:.05em;white-space:nowrap}
+.header-player22,.header-feeds22{border:1px solid #343d4a;border-radius:11px;background:#181d26;padding:9px 11px;min-width:0;max-width:100%}
+.header-player22>.smallcaps{display:block;margin-bottom:5px}
+.header-player-inner22{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;width:100%;margin:0!important;min-height:0!important}
+.header-player-inner22 #artStage,.header-player-inner22 #playArt,.header-player-inner22 #playerPlaceholder{display:none!important}
+.header-player-inner22 .now{margin:0!important;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.header-player-inner22 #nowPlaying{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:12px}
+.header-player-inner22 #nowArtist{display:block;font-size:10px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.header-player-inner22 .player-controls{display:flex;flex-wrap:nowrap;gap:3px;margin:3px 0}
+.header-player-inner22 .player-controls button{padding:4px 6px;font-size:10px;white-space:nowrap}
+.header-player-inner22 .player-controls label{font-size:10px!important}
+.header-player-inner22 .player-controls select{max-width:58px;font-size:10px;padding:3px}
+.header-player-inner22 .seekline{display:flex;align-items:center;gap:6px;margin:4px 0}
+.header-player-inner22 .seekline input{min-width:20px;padding:0}
+.header-player-inner22 .seekline span{font-size:10px;flex-shrink:0}
+.header-feeds22{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.feed22{min-width:0;max-height:124px;overflow:auto;border-right:1px solid #303949;padding-right:6px}
+.feed22:last-child{border:0}.feed22>strong{font-size:11px;color:var(--gold);display:block;margin-bottom:5px}
+.feed-entry22{font-size:10px;color:#a6afbe;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0}
+.feed-entry22 b{color:#56b894;text-transform:uppercase;font-size:9px}.feed-entry22 b.error,.feed-entry22 b.failed{color:#df7278}
+.header-actions22{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:7px}
+.header-actions22 button{white-space:nowrap;padding:7px 10px;font-size:11px;width:100%}
+.embedded-discovery-tool22{min-height:100%;max-width:1400px;margin:auto}
+.embedded-modal22{display:block!important;position:static!important;margin:0!important;width:100%!important;max-width:none!important;max-height:none!important;min-height:65vh!important;box-shadow:none!important;border:1px solid #343d4a!important;padding:20px!important;overflow:visible!important;background:#181d26!important}
+.embedded-modal22 .yt-results{max-height:none!important;overflow:visible!important}
+.embedded-modal22 .artist-results{max-height:none!important;overflow:visible!important}
+.embedded-modal22::backdrop{display:none!important}
+@media(max-width:1450px){.studio22-header{grid-template-columns:minmax(170px,1fr) minmax(350px,2fr) minmax(220px,1.4fr)}.header-actions22{grid-column:1/-1;flex-direction:row;justify-content:flex-end}}
+@media(max-width:900px){.studio22-header{grid-template-columns:1fr 1fr}.brand22{grid-column:1/-1}.header-player22{grid-column:1/-1}.header-feeds22{grid-column:1/-1}.header-actions22{grid-column:1/-1}}

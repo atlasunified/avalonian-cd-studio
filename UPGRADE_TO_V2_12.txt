@@ -1,0 +1,10 @@
+AVALONian CD Studio v2.12
+
+1. Close v2.11 and back up Data.
+2. Extract v2.12 to a new folder. Copy the old Data directory into it.
+3. Double-click START.bat.
+4. Open a mix, click Audio Mastering, and Scan / refresh to recover missing durations and review lengths. Pass intentional versions individually or as a confirmed batch. Trim where needed.
+5. In Loudness, choose Analyze & save normalization. In Apply to masters, review and confirm permanent replacement. This physically changes owned CD-format WAV masters, not external source files. No original audio backup is retained; shared mixes use the modified master.
+6. Existing physical recording is unchanged. The inserted-disc preflight still checks actual PCM capacity.
+
+Tests: 83 backend, 2 current Chromium offline/API bridge workflows. Physical Windows optical hardware, startup audio and live provider services not retested.
