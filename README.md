@@ -36,3 +36,7 @@ Copyright © 2026 AVALONian CD Studio. All rights reserved.
 This repository contains proprietary software and carries no public license. The source is available for inspection. For readers who prefer to inspect it in working order, the installation procedure appears above.
 
 Permission to reproduce, modify, or redistribute the software must be obtained separately in writing.
+
+## Search topics
+
+Windows audio CD burner, audio CD creator, music mix CD software, CD burning software for Windows, local music library manager, playlist organizer, audio CD mastering, WAV normalization, track trimming, CD track sequencing, CD cover artwork, printable CD insert, YouTube Music playlist discovery, music charts, genre and decade playlist discovery, music metadata repair, Python music application, local browser based music studio, Track-at-Once audio CD, Disc-at-Once CD burning.
