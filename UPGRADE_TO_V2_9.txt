@@ -1,5 +1,0 @@
-AVALONian CD Studio v2.9
-
-Close the old application. Back up its Data folder. Extract this ZIP to a new folder, then copy the entire existing Data folder into AVALONian_CD_Studio. Launch START.bat.
-
-All existing mix IDs, audio files, artist library records and theme preferences remain. Normalize Sound is optional and only applies to the saved mix after analysis and approval. Changed audio or trim settings require reanalysis or Reset normalization before burning. The physical recorder was not retested on Windows.

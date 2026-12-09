@@ -1,8 +1,0 @@
-AVALONian CD Studio v2.13
-1. Close v2.12, including its Python console, before opening the new version.
-2. Extract this ZIP into a new folder. Back up and copy your existing Data directory into it. Do not nest backups inside the Online Music Library.
-3. Double-click START.bat. Continue from the startup artwork when ready.
-4. Insert a blank CD-R, select the track spacing mode, then Detect. Run Diagnose if the check fails. DAO is experimental; TAO is the previous hardware-tested mode. Capacity is always rechecked before writing. No media is erased by detection.
-5. Use Audio Mastering: audition starts, approve lengths or metadata directly, and Reset pending edits if needed. Master replacement is irreversible and still requires confirmation.
-6. Use Print CD case PDF to generate the new 240 x 120 mm cover/tracklist design. Print Actual Size / 100% landscape.
-Physical disc detection and writing cannot be validated on the development machine. Live discovery responses are also unverified.

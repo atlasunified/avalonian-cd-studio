@@ -31,30 +31,8 @@ Studio stores its catalog, saved mixes, artwork, and managed audio in `Data/`. C
 
 ## License
 
-AVALONian CD Studio is proprietary software. This repository is distributed without a software license. All rights reserved.
-
-### Proprietary Software Notice & Public Disclosure Disclaimer
-
-**ALL RIGHTS RESERVED. ALL WRONGS RETAINED.**
-
-AVALONian CD Studio is strictly proprietary, closed-source software. Its complete source code is provided within this repository for your convenience.
-
-The source code is confidential and must not be viewed by unauthorized individuals. Unauthorized individuals may view the source code by navigating to the appropriate directory.
-
-Under no circumstances will this software be publicly released. This repository serves as the official location of its public release.
-
-You are expressly prohibited from downloading, copying, modifying, compiling, or executing this software. Detailed instructions for performing these activities are provided in the installation documentation.
-
-The author assumes no responsibility for the functionality of this software and has made considerable efforts to ensure its functionality.
-
-No permission is granted, implied, inferred, assumed, or otherwise conveyed beyond the permissions explicitly granted, implied, inferred, assumed, or otherwise conveyed.
-
-This software is provided free of charge. This does not mean it is free software. You are free to understand this distinction at your own expense.
-
-By reading this disclaimer, you acknowledge that you have read information that was not intended for you to read.
-
-The author reserves the right to amend this disclaimer without notice, including the provision regarding amendments without notice.
-
-**Thank you for your interest in software that does not officially exist outside of this repository.**
-
 Copyright © 2026 AVALONian CD Studio. All rights reserved.
+
+This repository contains proprietary software and carries no public license. The source is available for inspection. For readers who prefer to inspect it in working order, the installation procedure appears above.
+
+Permission to reproduce, modify, or redistribute the software must be obtained separately in writing.

@@ -1,8 +1,0 @@
-AVALONian CD Studio v2.3
-1. Close v2.2.
-2. Extract this ZIP to a new directory.
-3. Back up your existing Data folder and copy the entire folder into the new AVALONian_CD_Studio directory.
-4. Double-click START.bat. The first launch installs the optional YouTube Music discovery dependency.
-5. Open Music Discovery and choose a country in Discover or Charts. YouTube Music has home, regional chart and playlist search views.
-6. Use the small ⋯ button in the main header to access additional playback controls.
-The existing CD burn engine and WAV exports have not been changed. Live feeds depend on network and provider availability. Billboard/Spotify/Samsung links are not live chart data adapters.
